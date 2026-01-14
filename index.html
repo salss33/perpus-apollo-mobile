@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Apollo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F5F0E8;
+        }
+
+        .navbar {
+            background: #E8DCC4;
+            color: #3D3D3D;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .dashboard-header {
+            background: #FFFFFF;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: #F5F0E8;
+            border-radius: 30px;
+            padding: 8px 20px;
+            flex: 1;
+            max-width: 600px;
+            border: none;
+        }
+
+        .header-search {
+            flex: 1;
+            border: none;
+            padding: 8px 15px;
+            font-size: 14px;
+            outline: none;
+            background: transparent;
+            color: #3D3D3D;
+        }
+
+        .header-search::placeholder {
+            color: #9B9B9B;
+        }
+
+        .search-btn {
+            background: #D4A574;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #C69563;
+            transform: scale(1.05);
+        }
+
+        .profile-menu {
+            position: relative;
+        }
+
+        .profile-icon {
+            cursor: pointer;
+        }
+
+        .profile-circle {
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            transition: background 0.3s;
+        }
+
+        .profile-circle:hover {
+            background: #2980b9;
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 60px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            min-width: 200px;
+            z-index: 1000;
+        }
+
+        .profile-dropdown.active {
+            display: block;
+        }
+
+        .profile-status {
+            padding: 15px 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            background: #f8f9fa;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            color: #2c3e50;
+        }
+
+        .dropdown-item:hover {
+            background: #ecf0f1;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .login-box {
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: #3D3D3D;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .book-cover.no-image {
+            background: linear-gradient(135deg, #E8DCC4 0%, #D4A574 100%);
+        }
+
+        .book-info {
+            padding: 18px;
+            text-align: center;
+        }
+
+        .book-title {
+            font-weight: 600;
+            color: #3D3D3D;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .book-author {
+            color: #8B8B8B;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .book-genre {
+            display: inline-block;
+            background: #F5F0E8;
+            color: #D4A574;
+            padding: 5px 14px;
+            border-radius: 16px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .search-bar {
+            margin-bottom: 30px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        /* ===== DETAIL BUKU - MOBILE STYLE ===== */
+        .detail-container { 
+            background: white; 
+            border-radius: 16px; 
+            padding: 20px; 
+        }
+
+        .detail-cover-wrapper { 
+            text-align: center; 
+            margin-bottom: 20px; 
+        }
+
+        .detail-cover { 
+            width: 160px; 
+            height: 240px; 
+            background-size: cover; 
+            background-position: center; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            display: inline-block; 
+        }
+
+        .detail-title { 
+            font-size: 18px; 
+            font-weight: 700; 
+            color: #3D3D3D; 
+            text-align: center; 
+            margin-bottom: 20px; 
+        }
+
+        .detail-row { 
+            margin-bottom: 10px; 
+            padding-bottom: 10px; 
+        }
+
+        .detail-label { 
+            font-size: 12px; 
+            color: #8B8B8B; 
+            margin-bottom: 4px; 
+        }
+
+        .detail-value { 
+            font-size: 14px; 
+            color: #3D3D3D; 
+            font-weight: 500; 
+        }
+
+        .table-mobile { 
+            width: 100%; 
+            font-size: 12px; 
+            margin-top: 20px; 
+        }
+
+        .table-mobile tr { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 10px 0; 
+            border-bottom: 1px solid #F5F0E8; 
+        }
+
+        .table-label { 
+            color: #8B8B8B; 
+            font-weight: 500; 
+        }
+
+        .table-value { 
+            color: #3D3D3D; 
+            text-align: right; 
+        }
+
+        /* ===== RIWAYAT PEMINJAMAN - SIMPLE LIST ===== */
+        #riwayatList {
+            list-style: none;
+            padding: 0;
+        }
+
+        #riwayatList li {
+            background: white;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        #riwayatList li b {
+            color: #3D3D3D;
+            font-size: 14px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: #3498db;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .profile-role {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #7f8c8d;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .nav-btn:hover {
+            background: #2980b9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-tersedia {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-dipinjam {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #8B8B8B;
+        }
+
+        .empty-state h3 {
+            margin: 0;
+            color: #3D3D3D;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* ========== MOBILE RESPONSIVE ========== */
+        @media screen and (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .navbar h1 {
+                font-size: 18px;
+            }
+
+            .dashboard-header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-left {
+                width: 100%;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .logo-icon {
+                font-size: 24px;
+            }
+
+            .logo-icon img {
+                height: 35px !important;
+            }
+
+            .search-container {
+                max-width: 100%;
+                padding: 6px 15px;
+            }
+
+            .header-search {
+                padding: 6px 10px;
+                font-size: 13px;
+            }
+
+            .search-btn {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+
+            .profile-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .profile-dropdown {
+                top: 50px;
+                min-width: 180px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .login-box {
+                width: 90%;
+                padding: 30px 20px;
+            }
+
+            .section-title {
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+
+            .book-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+
+            .book-cover {
+                height: 200px;
+            }
+
+            .book-info {
+                padding: 12px;
+            }
+
+            .profile-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .back-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media screen and (max-width: 400px) {
+            .navbar h1 {
+                font-size: 16px;
+            }
+
+            .book-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .book-cover {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar" id="navbar">
+        <h1>📚 Perpustakaan Apollo</h1>
+    </div>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header" id="dashboardHeader" style="display: none;">
+        <div class="header-left">
+            <div class="logo-icon">
+                <img src="c:\Users\Sal Sabila\Downloads\logobuku.jpg" alt="Logo" style="height: 45px;">
+            </div>
+            <div class="search-container">
+                <input type="text" class="header-search" placeholder="Cari Berdasarkan Judul, Pengarang, Genre, Klasifikasi." oninput="searchBooks(this.value)">
+                <button class="search-btn">🔍</button>
+            </div>
+        </div>
+        <div class="profile-menu">
+            <div class="profile-icon" onclick="toggleProfileMenu()">
+                <div class="profile-circle" id="profileCircle">👤</div>
+            </div>
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-status" id="profileStatus" style="display: none;">Guest</div>
+                <div class="profile-status" id="memberStatus" style="display: none;">Member</div>
+                <div class="dropdown-item" id="loginMenuItem" onclick="showLoginPage()">Login</div>
+                <div class="dropdown-item" id="riwayatMenuItem" style="display: none;" onclick="showPage('riwayatPage')">Riwayat Peminjaman</div>
+                <div class="dropdown-item" id="logoutMenuItem" style="display: none;" onclick="logout()">Logout</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Login -->
+    <div id="loginPage" class="page">
+        <div class="login-container">
+            <div class="login-box">
+                <h2>Login</h2>
+                <form onsubmit="login(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" required placeholder="Masukkan email">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" required placeholder="Masukkan password">
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Dashboard -->
+    <div id="dashboardPage" class="page active">
+        <div class="container">
+            <div class="section-title">Rekomendasi Pengarang</div>
+            <div class="book-grid" id="rekomendasiGrid"></div>
+
+            <div class="section-title">Rekomendasi Genre</div>
+            <div class="book-grid" id="genreGrid"></div>
+        </div>
+    </div>
+
+    <!-- Page: Hasil Pencarian -->
+    <div id="hasilPage" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="showPage('dashboardPage')">
+                <span style="font-size: 20px;">←</span>
+            </button>
+            <br>
+            <div class="section-title">Hasil Buku</div>
+            <div class="book-grid" id="hasilGrid"></div>
+        </div>
+    </div>
+
+    <!-- Page: Detail Buku (Mobile Style) -->
+    <div id="detailPage" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="showPage('dashboardPage')">
+                <span style="font-size: 20px;">←</span>
+            </button>
+            
+            <div class="detail-container">
+                <div class="section-title">Detail Buku</div>
+                
+                <!-- Cover di tengah -->
+                <div class="detail-cover-wrapper">
+                    <div class="detail-cover" id="detailCover"></div>
+                </div>
+                
+                <!-- Judul di tengah -->
+                <div class="detail-title" id="detailTitle">Judul Buku</div>
+                
+                <!-- Info vertikal -->
+                <div class="detail-row">
+                    <div class="detail-label">Pengarang</div>
+                    <div class="detail-value" id="detailAuthor">-</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Genre</div>
+                    <div class="detail-value" id="detailGenre">-</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Penerbit</div>
+                    <div class="detail-value" id="detailPublisher">-</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Tahun Terbit</div>
+                    <div class="detail-value" id="detailYear">-</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Edisi</div>
+                    <div class="detail-value" id="detailEdition">-</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Bahasa</div>
+                    <div class="detail-value" id="detailLanguage">-</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Deskripsi Fisik</div>
+                    <div class="detail-value" id="detailPages">-</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Jumlah Halaman</div>
+                    <div class="detail-value" id="detailTotal">-</div>
+                </div>
+                
+                <!-- Tabel mobile -->
+                <div class="section-title" style="margin-top: 20px;">Informasi Buku</div>
+                <table class="table-mobile" id="bookTable"></table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Profile Member -->
+    <div id="profileMemberPage" class="page">
+        <div class="container">
+            <div class="section-title">Profil Anggota Baru</div>
+            <div class="profile-grid" id="profileNewGrid"></div>
+
+            <div class="section-title">Rekomendasian Buku Lama</div>
+            <div class="profile-grid" id="profileOldGrid"></div>
+        </div>
+    </div>
+
+    <!-- Page: Profile Non Member -->
+    <div id="profileNonMemberPage" class="page">
+        <div class="container">
+            <div class="section-title">Rekomendasi Tugas Lama</div>
+            <div class="profile-grid" id="nonMemberOldGrid"></div>
+
+            <div class="section-title">Rekomendasi Tugas Lama</div>
+            <div class="profile-grid" id="nonMemberNewGrid"></div>
+        </div>
+    </div>
+
+    <!-- Page: Riwayat Peminjaman (Simple List) -->
+    <div id="riwayatPage" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="showPage('dashboardPage')">
+                <span style="font-size: 20px;">←</span>
+            </button>
+            
+            <div class="section-title">Riwayat Peminjaman</div>
+            <ul id="riwayatList"></ul>
+        </div>
+    </div>
+
+    <!-- Page: Hasil Pencarian (Empty) -->
+    <div id="hasilKosongPage" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="showPage('dashboardPage')">
+                <span style="font-size: 20px;">←</span>
+            </button>
+            <br>
+            <div class="empty-state">
+                <h3>Buku Tidak Ditemukan</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data buku
+        const booksRekomendasi = [
+            {
+                title: "Laut Bercerita", 
+                author: "Leila S. Chudori", 
+                cover: "https://i.pinimg.com/736x/9a/bb/61/9abb61fcf68afd124375a82dfd02ca6a.jpg", 
+                genre: "Novel Sejarah",
+                ddc: "899.221",
+                copies: [
+                    {ddc: "899.221", isbn: "978-602-8519-93-9", Kabinet: "004", lantai: "Dasar", rak: "R2", status: "tersedia"},
+                    {ddc: "899.222", isbn: "978-602-8519-93-9", Kabinet: "004", lantai: "Dasar", rak: "R3", status: "dipinjam"}
+                ]
+            },
+            {
+                title: "Cantik Itu Luka", 
+                author: "Eka Kurniawan", 
+                cover: "https://i.pinimg.com/736x/b4/39/48/b439481027ddae82a1839bda635320b2.jpg", 
+                genre: "Novel Sastra",
+                ddc: "899.223",
+                copies: [
+                    {ddc: "899.223", isbn: "978-602-0342-12-4", Kabinet: "Baik", loker: "B2", rak: "R1", status: "tersedia"}
+                ]
+            },
+            {
+                title: "Luka Cita", 
+                author: "Boy Candra", 
+                cover: "https://i.pinimg.com/1200x/78/64/95/786495b6bbe6a0f169dd65b258e18646.jpg", 
+                genre: "Puisi",
+                ddc: "899.211",
+                copies: [
+                    {ddc: "899.211", isbn: "978-602-0654-45-1", Kabinet: "0000", lantai: "C1", rak: "R5", status: "dipinjam"}
+                ]
+            },
+            {
+                title: "Pulang Pergi", 
+                author: "Tere Liye", 
+                cover: "https://i.pinimg.com/1200x/44/fa/b8/44fab88d0f3df0ed460eaa19cf615182.jpg", 
+                genre: "Novel Petualangan",
+                ddc: "899.225",
+                copies: [
+                    {ddc: "899.225", isbn: "978-602-0876-78-2", Kabinet: "00", lantai: "D3", rak: "R4", status: "tersedia"}
+                ]
+            },
+            {
+                title: "Si Anak Pemberani", 
+                author: "Tere Liye", 
+                cover: "https://i.pinimg.com/736x/c2/5a/06/c25a068938ef7a3670e54d121757d0d2.jpg", 
+                genre: "Novel Remaja",
+                ddc: "899.226",
+                copies: [
+                    {ddc: "899.226", isbn: "978-602-0987-89-3", Kabinet: "00", lantai: "D3", rak: "R6", status: "tersedia"}
+                ]
+            },
+            {
+                title: "Bumi Manusia", 
+                author: "Pramoedya Ananta Toer", 
+                cover: "https://i.pinimg.com/1200x/6c/17/a4/6c17a4b5b319770f4cb180d6bc0ab54f.jpg", 
+                genre: "Novel Sejarah",
+                ddc: "899.227",
+                copies: [
+                    {ddc: "899.227", isbn: "978-602-0123-45-6", Kabinet: "00", lantai: "E1", rak: "R1", status: "tersedia"}
+                ]
+            },
+            {
+                title: "Laskar Pelangi", 
+                author: "Andrea Hirata", 
+                cover: "https://i.pinimg.com/736x/10/dc/06/10dc06814790d2159ade8a25ac61fa24.jpg", 
+                genre: "Novel Inspiratif",
+                ddc: "899.228",
+                copies: [
+                    {ddc: "899.228", isbn: "978-602-0234-56-7", Kabinet: "00", lantai: "E2", rak: "R2", status: "tersedia"}
+                ]
+            },
+            {
+                title: "Negeri 5 Menara", 
+                author: "Ahmad Fuadi", 
+                cover: "https://i.pinimg.com/1200x/11/5a/ab/115aab39e5de49565439ff61bfcec7d3.jpg", 
+                genre: "Novel Inspiratif",
+                ddc: "899.229",
+                copies: [
+                    {ddc: "899.229", isbn: "978-602-0345-67-8", Kabinet: "00", lantai: "E3", rak: "R3", status: "tersedia"}
+                ]
+            },
+            {
+                title: "Perahu Kertas", 
+                author: "Dee Lestari", 
+                cover: "https://i.pinimg.com/736x/87/52/a6/8752a6564f7cd986cd99cade35f486cb.jpg", 
+                genre: "Novel Romansa",
+                ddc: "899.230",
+                copies: [
+                    {ddc: "899.230", isbn: "978-602-0456-78-9", Kabinet: "000", lantai: "F1", rak: "R4", status: "tersedia"}
+                ]
+            },
+            {
+                title: "Sang Pemimpi", 
+                author: "Andrea Hirata", 
+                cover: "https://i.pinimg.com/736x/db/3f/e4/db3fe4663ba0e1911f649228b1bb7f94.jpg", 
+                genre: "Novel Inspiratif",
+                ddc: "899.231",
+                copies: [
+                    {ddc: "899.231", isbn: "978-602-0567-89-0", Kabinet: "00", lantai: "F2", rak: "R5", status: "tersedia"}
+                ]
+            },
+            {
+                title: "Jika Kucing Lenyap Dari Dunia", 
+                author: "Genki Kawamura", 
+                cover: "https://i.pinimg.com/1200x/fc/eb/ff/fcebff585699632cc3082a7ca93e9a23.jpg", 
+                genre: "Novel Sastra",
+                ddc: "899.232",
+                copies: [
+                    {ddc: "899.232", isbn: "978-602-0678-90-1", Kabinet: "00", lantai: "F3", rak: "R6", status: "tersedia"}
+                ]
+            },
+            {
+                title: "Hujan", 
+                author: "Tere Liye", 
+                cover: "https://i.pinimg.com/736x/a3/4f/15/a34f15e828f17c49e98e224636f5ca84.jpg", 
+                genre: "Novel Fiksi",
+                ddc: "899.233",
+                copies: [
+                    {ddc: "899.233", isbn: "978-602-0789-01-2", Kabinet: "00", lantai: "G1", rak: "R1", status: "tersedia"}
+                ]
+            }
+        ];
+
+        const booksGenre = booksRekomendasi.slice(0, 5);
+
+        const profilesNew = [
+            {name: "Ahmad Reza", role: "Anggota Baru"},
+            {name: "Siti Nurhaliza", role: "Anggota Baru"},
+            {name: "Budi Santoso", role: "Anggota Baru"},
+            {name: "Dewi Lestari", role: "Anggota Baru"},
+            {name: "Eko Prasetyo", role: "Anggota Baru"}
+        ];
+
+        const profilesOld = [
+            {name: "Andi Wijaya", role: "Anggota Lama"},
+            {name: "Sri Mulyani", role: "Anggota Lama"},
+            {name: "Joko Susilo", role: "Anggota Lama"},
+            {name: "Rina Kartika", role: "Anggota Lama"},
+            {name: "Hendra Gunawan", role: "Anggota Lama"}
+        ];
+
+        let isMember = false;
+        let userInteractions = {
+            genres: {},
+            authors: {}
+        };
+        let riwayatPeminjaman = [];
+
+        // Initialize
+        function init() {
+            renderBooks('rekomendasiGrid', booksRekomendasi);
+            renderBooks('genreGrid', booksGenre);
+            renderBooks('hasilGrid', booksRekomendasi.slice(0, 2));
+            renderProfiles('profileNewGrid', profilesNew);
+            renderProfiles('profileOldGrid', profilesOld);
+            renderProfiles('nonMemberOldGrid', profilesOld);
+            renderProfiles('nonMemberNewGrid', profilesNew);
+            renderRiwayat();
+        }
+
+        function renderBooks(gridId, books) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = books.map(book => `
+                <div class="book-card" onclick='showBookDetail(${JSON.stringify(book).replace(/'/g, "&#39;")})'>
+                    <div class="book-cover ${!book.cover ? 'no-image' : ''}" style="${book.cover ? `background-image: url('${book.cover}')` : ''}">
+                        ${!book.cover ? book.title : ''}
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">${book.author}</div>
+                        <div class="book-genre">${book.genre}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProfiles(gridId, profiles) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = profiles.map(profile => `
+                <div class="profile-card">
+                    <div class="profile-avatar">${profile.name.charAt(0)}</div>
+                    <div class="profile-name">${profile.name}</div>
+                    <div class="profile-role">${profile.role}</div>
+                </div>
+            `).join('');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            if (pageId === 'dashboardPage' || pageId === 'hasilPage' || pageId === 'hasilKosongPage' || pageId === 'riwayatPage' || pageId === 'detailPage') {
+                document.getElementById('dashboardHeader').style.display = 'flex';
+                document.getElementById('navbar').style.display = 'none';
+            } else if (pageId === 'loginPage') {
+                document.getElementById('dashboardHeader').style.display = 'none';
+                document.getElementById('navbar').style.display = 'flex';
+            } else {
+                document.getElementById('dashboardHeader').style.display = 'none';
+                document.getElementById('navbar').style.display = 'flex';
+            }
+        }
+
+        function showLoginPage() {
+            showPage('loginPage');
+            document.getElementById('profileDropdown').classList.remove('active');
+        }
+
+        function toggleProfileMenu() {
+            const dropdown = document.getElementById('profileDropdown');
+            if (!isMember) {
+                document.getElementById('profileStatus').style.display = 'block';
+                document.getElementById('memberStatus').style.display = 'none';
+                document.getElementById('logoutMenuItem').style.display = 'none';
+                document.getElementById('riwayatMenuItem').style.display = 'none';
+                document.getElementById('loginMenuItem').style.display = 'block';
+            } else {
+                document.getElementById('profileStatus').style.display = 'none';
+                document.getElementById('memberStatus').style.display = 'block';
+                document.getElementById('logoutMenuItem').style.display = 'block';
+                document.getElementById('riwayatMenuItem').style.display = 'block';
+                document.getElementById('loginMenuItem').style.display = 'none';
+            }
+            dropdown.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const profileMenu = document.querySelector('.profile-menu');
+            const dropdown = document.getElementById('profileDropdown');
+            if (profileMenu && !profileMenu.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        function login(e) {
+            if (e) e.preventDefault();
+            isMember = true;
+
+            document.getElementById('profileStatus').style.display = 'none';
+            document.getElementById('memberStatus').style.display = 'block';
+            document.getElementById('logoutMenuItem').style.display = 'block';
+            document.getElementById('riwayatMenuItem').style.display = 'block';
+            document.getElementById('loginMenuItem').style.display = 'none';
+
+            renderInteractiveRecommendations();
+            showPage('dashboardPage');
+        }
+
+        function logout() {
+            isMember = false;
+            riwayatPeminjaman = [];
+
+            document.getElementById('profileStatus').style.display = 'block';
+            document.getElementById('memberStatus').style.display = 'none';
+            document.getElementById('logoutMenuItem').style.display = 'none';
+            document.getElementById('riwayatMenuItem').style.display = 'none';
+            document.getElementById('loginMenuItem').style.display = 'block';
+
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('profileDropdown').classList.remove('active');
+
+            renderBooks('rekomendasiGrid', booksRekomendasi);
+            renderRiwayat();
+            showPage('dashboardPage');
+        }
+
+        function showBookDetail(book) {
+            recordInteraction(book);
+            
+            if(isMember) {
+                riwayatPeminjaman.unshift({
+                    title: book.title,
+                    author: book.author,
+                    genre: book.genre,
+                    date: new Date().toLocaleDateString('id-ID')
+                });
+                renderRiwayat();
+            }
+            
+            showPage('detailPage');
+            
+            const detailCover = document.getElementById('detailCover');
+            if(book.cover) {
+                detailCover.style.backgroundImage = `url('${book.cover}')`;
+            } else {
+                detailCover.style.backgroundImage = '';
+            }
+            
+            document.getElementById('detailTitle').textContent = book.title;
+            document.getElementById('detailAuthor').textContent = book.author;
+            document.getElementById('detailGenre').textContent = book.genre || '-';
+            document.getElementById('detailPublisher').textContent = book.publisher || 'Penerbit ' + book.author;
+            document.getElementById('detailYear').textContent = book.year || '2023';
+            document.getElementById('detailEdition').textContent = book.edition || 'Pertama';
+            document.getElementById('detailLanguage').textContent = book.language || 'Indonesia';
+            document.getElementById('detailPages').textContent = book.pages || '350';
+            document.getElementById('detailTotal').textContent = book.total || '350';
+            
+            const table = document.getElementById('bookTable');
+            table.innerHTML = '';
+            if(book.copies && book.copies.length > 0) {
+                book.copies.forEach(copy => {
+                    const statusClass = copy.status === 'dipinjam' ? 'status-dipinjam' : 'status-tersedia';
+                    const statusText = copy.status === 'tersedia' ? 'TERSEDIA' : 'SEDANG DIPINJAM';
+                    
+                    table.innerHTML += `
+                        <tr><td class="table-label">DDC</td><td class="table-value">${copy.ddc}</td></tr>
+                        <tr><td class="table-label">ISBN</td><td class="table-value">${copy.isbn}</td></tr>
+                        <tr><td class="table-label">Kabinet</td><td class="table-value">${copy.Kabinet || copy.kabinet}</td></tr>
+                        <tr><td class="table-label">Lantai</td><td class="table-value">${copy.lantai}</td></tr>
+                        <tr><td class="table-label">Rak</td><td class="table-value">${copy.rak}</td></tr>
+                        <tr><td class="table-label">Status</td><td class="table-value"><span class="status-badge ${statusClass}">${statusText}</span></td></tr>
+                    `;
+                });
+            }
+            
+            renderInteractiveRecommendations();
+        }
+
+        function renderRiwayat() {
+            const ul = document.getElementById('riwayatList');
+            if(!isMember || riwayatPeminjaman.length === 0) {
+                ul.innerHTML = '<li style="color:#888; text-align:center; padding:40px;">Belum ada riwayat peminjaman.</li>';
+                return;
+            }
+            ul.innerHTML = riwayatPeminjaman.map(item => `
+                <li>
+                    <b>${item.title}</b> oleh ${item.author}<br>
+                    <span style="font-size:11px;color:#888;">Genre: ${item.genre} | ${item.date}</span>
+                </li>
+            `).join('');
+        }
+
+        function searchBooks(query) {
+            if (query.length > 2) {
+                const allBooks = [...booksRekomendasi, ...booksGenre];
+                const results = allBooks.filter(book => {
+                    const searchTerm = query.toLowerCase();
+                    const titleMatch = book.title.toLowerCase().includes(searchTerm);
+                    const authorMatch = book.author.toLowerCase().includes(searchTerm);
+                    const genreMatch = book.genre.toLowerCase().includes(searchTerm);
+                    const ddcMatch = book.ddc && book.ddc.includes(searchTerm);
+                    const isbnMatch = book.copies && book.copies.some(copy => 
+                        copy.isbn.toLowerCase().includes(searchTerm)
+                    );
+                    return titleMatch || authorMatch || genreMatch || ddcMatch || isbnMatch;
+                });
+                
+                const uniqueResults = results.filter((book, index, self) =>
+                    index === self.findIndex((b) => b.title === book.title)
+                );
+                
+                if (uniqueResults.length > 0) {
+                    renderBooks('hasilGrid', uniqueResults);
+                    showPage('hasilPage');
+                } else {
+                    showPage('hasilKosongPage');
+                }
+            }
+        }
+
+        function recordInteraction(book) {
+            if (!isMember) return;
+            if (book.genre) {
+                userInteractions.genres[book.genre] = (userInteractions.genres[book.genre] || 0) + 1;
+            }
+            if (book.author) {
+                userInteractions.authors[book.author] = (userInteractions.authors[book.author] || 0) + 1;
+            }
+        }
+
+        function renderInteractiveRecommendations() {
+            if (!isMember) return;
+
+            const topGenres = Object.entries(userInteractions.genres)
+                .sort((a,b) => b[1] - a[1])
+                .map(e => e[0])
+                .slice(0,3);
+
+            const topAuthors = Object.entries(userInteractions.authors)
+                .sort((a,b) => b[1] - a[1])
+                .map(e => e[0])
+                .slice(0,3);
+
+            const interactiveBooks = booksRekomendasi.filter(book => 
+                topGenres.includes(book.genre) || topAuthors.includes(book.author)
+            );
+
+            if (interactiveBooks.length > 0) {
+                renderBooks('rekomendasiGrid', interactiveBooks);
+            } else {
+                renderBooks('rekomendasiGrid', booksRekomendasi);
+            }
+        }
+
+        window.addEventListener('load', function() {
+            init();
+            showPage('dashboardPage');
+        });
+    </script>
+</body>
+</html>
